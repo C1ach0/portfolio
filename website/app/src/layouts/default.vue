@@ -22,6 +22,9 @@
                         <RouterLink to="/projets" class="nav-link hover:text-rose-500 dark:hover:text-rose-400 transition-colors cursor-pointer">
                             Projets
                         </RouterLink>
+                        <RouterLink to="/blog" class="nav-link hover:text-rose-500 dark:hover:text-rose-400 transition-colors cursor-pointer">
+                            Blog
+                        </RouterLink>
                         <RouterLink to="/contact" class="nav-link hover:text-rose-500 dark:hover:text-rose-400 transition-colors cursor-pointer">
                             Contact
                         </RouterLink>
@@ -51,6 +54,10 @@
                                 class="nav-link hover:text-rose-400 transition-colors cursor-pointer">
                                 Projets
                             </RouterLink>
+                            <RouterLink @click="isMenuOpen = false" to="/blog"
+                                class="nav-link hover:text-rose-400 transition-colors cursor-pointer">
+                                Blog
+                            </RouterLink>
                             <RouterLink @click="isMenuOpen = false" to="/contact"
                                 class="nav-link hover:text-rose-400 transition-colors cursor-pointer">
                                 Contact
@@ -61,7 +68,7 @@
             </div>
         </div>
     </nav>
-    <main class="min-h-screen bg-white dark:bg-black dark:text-white overflow-x-hidden">
+    <main class="min-h-screen bg-white dark:bg-black dark:text-white overflow-x-clip">
         <slot />
     </main>
     <footer id="contact" v-if="showFooter" class="py-20 bg-slate-50/80 dark:bg-black">

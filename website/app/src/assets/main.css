@@ -1,2 +1,60 @@
 @import "./base.css";
 
+
+/* ---------- Pages projet écrites en Markdown (components/content) ---------- */
+.project-prose > h2 {
+  @apply text-2xl font-bold;
+}
+.project-prose > h3 {
+  @apply text-xl font-bold;
+}
+.project-prose > h2 a,
+.project-prose > h3 a {
+  @apply text-inherit no-underline;
+}
+.project-prose > p {
+  @apply text-justify;
+}
+.project-prose-centered > p {
+  @apply text-center;
+}
+.project-prose > p a,
+.project-prose > ul a {
+  @apply text-rose-500 dark:text-rose-400 hover:underline;
+}
+.project-prose > ul:not([class]) {
+  @apply list-disc pl-6 space-y-1;
+}
+.project-prose > ol:not([class]) {
+  @apply list-decimal pl-6 space-y-1;
+}
+.project-prose > img {
+  @apply rounded-xl;
+}
+
+/* ---------- Articles du blog ---------- */
+/* classes utilisées avec : prose prose-lg dark:prose-invert max-w-none */
+.blog-prose {
+  --tw-prose-links: var(--color-rose-500);
+  --tw-prose-invert-links: var(--color-rose-400);
+}
+/* Les ancres du sommaire ne passent pas sous la barre de navigation fixe */
+.blog-prose :where(h2, h3, h4) {
+  scroll-margin-top: 6rem;
+}
+.blog-prose :where(h2, h3, h4) a {
+  @apply no-underline text-inherit;
+}
+.blog-prose :where(img) {
+  @apply rounded-xl mx-auto;
+}
+.blog-prose :where(pre) {
+  @apply bg-gray-100 dark:bg-gray-900 border border-default rounded-xl;
+  /* Couleur de base lisible sur fond clair (prose prévoit un fond sombre par défaut) ;
+     les couleurs de Shiki s'appliquent par-dessus quand le langage est reconnu */
+  @apply text-gray-800 dark:text-gray-200;
+}
+.blog-prose :where(code)::before,
+.blog-prose :where(code)::after {
+  content: none;
+}

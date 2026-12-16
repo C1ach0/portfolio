@@ -43,10 +43,11 @@
 </template>
 
 <script setup lang="ts">
-import { projects } from "~/assets/data/projects"
 import { useRouter, useRoute } from "vue-router"
 import type { TableColumn } from "@nuxt/ui"
-import type { ProjectData } from "~/models/Project.models"
+import type { ProjectCard } from "~/composables/useProjects"
+
+const { data: projects } = useProjects()
 import { UCheckbox, URadioGroup } from "#components"
 
 const router = useRouter()
@@ -115,7 +116,7 @@ const confirm = () => {
   })
 }
 
-const columnsProjects = computed<TableColumn<ProjectData>[]>(() => [
+const columnsProjects = computed<TableColumn<ProjectCard>[]>(() => [
   {
     accessorKey: 'name',
     header: 'Projet',

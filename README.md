@@ -23,6 +23,14 @@ npm run dev
 docker compose -f docker-compose.dev.yml up
 ```
 
+## Content (projects & blog)
+
+Projects and blog posts are Markdown files in `website/app/content/` (Nuxt Content).
+Adding a file is enough to publish a new project or article: see [website/app/content/README.md](website/app/content/README.md).
+
+Blog views are counted by the built-in Nitro server (`website/app/src/server/`) and stored in `NUXT_VIEWS_DIR`
+(`/app/.data/views` in the Docker image): mount this folder as a persistent volume in production.
+
 ## Use Intro
 
 ### **Why it's added**
@@ -43,6 +51,7 @@ This will start the interactive intro, set each step duration to 5000ms, and inc
 ## Technologies Used
 ### Frontend (Website)
 - **[Nuxt.js](https://nuxt.com):** A powerful framework for building server-side rendered Vue.js applications.
+- **[Nuxt Content](https://content.nuxt.com):** Markdown content (projects and blog) with Vue components (MDC).
 - **[NuxtUI](https://ui.nuxt.com):** A component library that integrates well with Nuxt.js for building modern and responsive UIs.
 - **[TailwindCSS](https://tailwindcss.com):** A utility-first CSS framework for building custom designs quickly.
 - **[GSAP](https://gsap.com):** A robust JavaScript animation library for creating high-performance, complex animations with ease and flexibility.

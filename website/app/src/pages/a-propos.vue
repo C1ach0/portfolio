@@ -241,8 +241,9 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import type { ICS } from "~/models/About.models";
-import { projects } from '~/assets/data/projects';
 import { about } from '~/assets/data/about';
+
+const { data: projects } = await useProjects();
 
 defineMeta({
     title: "Maxence Bessi - Développeur FullStack",

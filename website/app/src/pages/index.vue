@@ -253,9 +253,8 @@ const projectsTitle = useTemplateRef("projectsTitle");
 const careerTitle = useTemplateRef("careerTitle");
 const careerTimeline = useTemplateRef("careerTimeline");
 
-import {
-    projects
-} from "~/assets/data/projects";
+const { data: sortedProjects } = await useProjects();
+const projects = sortedProjects;
 
 defineSchema([
     {
@@ -275,27 +274,8 @@ defineSchema([
     }
 ])
 
-const from = (devFrom: string|undefined) => {
-    return {
-        "home": "Personnel",
-        "school": "Scolaire",
-        "company": "Professionnel"
-    }[devFrom || "home"];
-}
+const from = projectFrom;
 
-const sortedProjects = computed(() => {
-    return projects.slice().sort((a, b) => {
-        // Projets en dev en haut
-        if (a.date === 'dev' && b.date !== 'dev') return -1
-        if (b.date === 'dev' && a.date !== 'dev') return 1
-
-        // Convertir en Date pour les autres projets
-        const dateA = a.date === 'dev' ? new Date() : new Date(a.date)
-        const dateB = b.date === 'dev' ? new Date() : new Date(b.date)
-
-        return dateB.getTime() - dateA.getTime()
-    })
-})
 
 const currentProject = ref(0);
 let autoRotateInterval: number | undefined;

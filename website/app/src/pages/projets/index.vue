@@ -135,8 +135,10 @@
 import { ref, watch, nextTick } from 'vue'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { projects } from '~/assets/data/projects';
 import { about } from '~/assets/data/about';
+
+const { data: sortedProjects } = await useProjects();
+const projects = sortedProjects;
 
 defineMeta({
     title: "Maxence Bessi - Développeur FullStack",
@@ -170,13 +172,7 @@ defineSchema([
 
 const ogImageDisplay = ref("/__og-image__/image/og.png");
 
-const from = (devFrom: string | undefined) => {
-    return {
-        "home": "Personnel",
-        "school": "Scolaire",
-        "company": "Professionnel"
-    }[devFrom || "home"];
-}
+const from = projectFrom;
 
 const projectContent = useTemplateRef("projectContent");
 const hovered = ref<number | null>(null)
@@ -209,17 +205,6 @@ watch(hovered, async (newVal, oldVal) => {
     }
 })
 
-const sortedProjects = computed(() => {
-    return projects.slice().sort((a, b) => {
-        if (a.date === 'dev' && b.date !== 'dev') return -1
-        if (b.date === 'dev' && a.date !== 'dev') return 1
-
-        const dateA = a.date === 'dev' ? new Date() : new Date(a.date)
-        const dateB = b.date === 'dev' ? new Date() : new Date(b.date)
-
-        return dateB.getTime() - dateA.getTime()
-    })
-})
 
 onMounted(async () => {
     // GSAP Animations

@@ -16,13 +16,15 @@
   },
   "dependencies": {
     "@c1ach0/nppt": "^1.0.1",
+    "@nuxt/content": "^3.17.0",
     "@nuxt/ui": "^3.3.2",
     "@nuxtjs/proxy": "^2.1.0",
     "gsap": "^3.13.0",
     "intro.js": "^8.3.2",
-    "nuxt": "^3.15.1",
-    "nuxt-og-image": "^5.1.9",
+    "nuxt": "3.21.5",
+    "nuxt-og-image": "^5.1.13",
     "unenv": "^1.10.0",
+    "uqr": "^0.1.3",
     "vue": "latest",
     "vue-router": "latest"
   },
