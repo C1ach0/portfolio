@@ -60,6 +60,9 @@ defineMeta({
     }
 })
 
+// Page utilitaire (carte de visite) : utile en partage, sans intérêt dans les résultats de recherche
+useSeoMeta({ robots: 'noindex, follow' })
+
 /** SVG en un seul <path> : net à toutes les tailles, rendu côté serveur */
 const svg = (() => {
     const { data, size } = encode(SITE_URL, { ecc: 'M', border: 2 })

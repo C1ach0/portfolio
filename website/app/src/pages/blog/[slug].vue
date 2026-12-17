@@ -160,15 +160,32 @@ const { data: surround } = await useAsyncData(`blog-${slug}-surround`, async () 
 
 const current = post.value;
 
+const pageUrl = `${SITE_URL}${current.path}`;
+const modified = current.updatedAt || current.date;
+// Image de l'article : sa couverture, sinon l'image Open Graph générée pour la page
+const imageUrl = current.cover
+    ? (current.cover.startsWith("http") ? current.cover : `${SITE_URL}${current.cover}`)
+    : `${SITE_URL}/__og-image__/image${current.path}/og.png`;
+
 defineMeta({
-    title: `${current.title} - Maxence Bessi`,
-    description: current.description,
+    // Google coupe les titres vers 60 caractères : le nom du site n'est ajouté que s'il tient
+    title: ((t) => t.length <= 48 ? `${t} | Maxence Bessi` : t)(current.seoTitle || current.title),
+    description: seoDescription(current.description),
+    type: "article",
+    article: {
+        publishedTime: current.date,
+        modifiedTime: modified,
+        tags: current.tags
+    },
     image: {
         component: "BlogPost",
         props: {
-            headline: "Blog - Maxence Bessi",
+            headline: "Blog",
             title: current.title,
-            description: current.description
+            description: current.description,
+            tags: current.tags,
+            date: current.date,
+            readingTime: current.readingTime
         }
     }
 });
@@ -177,24 +194,34 @@ defineSchema([
     {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
+        "@id": `${pageUrl}#article`,
+        "mainEntityOfPage": { "@type": "WebPage", "@id": pageUrl },
         "headline": current.title,
         "description": current.description,
-        "url": `${SITE_URL}${current.path}`,
+        "url": pageUrl,
+        "image": imageUrl,
         "datePublished": current.date,
-        "dateModified": current.updatedAt || current.date,
-        ...(current.cover ? { "image": current.cover.startsWith("http") ? current.cover : `${SITE_URL}${current.cover}` } : {}),
+        "dateModified": modified,
         "keywords": current.tags,
+        ...(current.readingTime ? { "timeRequired": `PT${current.readingTime}M` } : {}),
         "inLanguage": "fr",
-        "author": {
-            "@type": "Person",
-            "name": "Bessi Maxence",
-            "url": SITE_URL
-        },
+        "author": { "@type": "Person", "@id": PERSON_ID, "name": "Maxence Bessi", "url": SITE_URL },
+        "publisher": { "@type": "Person", "@id": PERSON_ID, "name": "Maxence Bessi", "url": SITE_URL },
         "isPartOf": {
             "@type": "Blog",
+            "@id": `${SITE_URL}/blog#blog`,
             "name": "Blog - Maxence Bessi",
             "url": `${SITE_URL}/blog`
         }
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Accueil", "item": `${SITE_URL}/` },
+            { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${SITE_URL}/blog` },
+            { "@type": "ListItem", "position": 3, "name": current.title, "item": pageUrl }
+        ]
     }
 ]);
 
@@ -203,7 +230,6 @@ type TocLink = { id: string, text: string, children?: TocLink[] }
 const toc = computed(() => ((current.body as { toc?: { links?: TocLink[] } })?.toc?.links ?? [])
     .map(({ id, text }) => ({ id, text })));
 
-const pageUrl = `${SITE_URL}${current.path}`;
 const linkedinShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;
 
 const copied = ref(false);

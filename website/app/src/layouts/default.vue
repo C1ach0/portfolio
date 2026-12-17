@@ -122,7 +122,8 @@ defineSchema([
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Bessi Maxence",
+    "@id": "https://maxence-bessi.com/#person",
+    "name": "Maxence Bessi",
     "givenName": "Maxence",
     "familyName": "Bessi",
     "jobTitle": "Développeur web",
@@ -143,12 +144,11 @@ defineSchema([
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://maxence-bessi.com/#website",
     "name": "Maxence Bessi - Développeur Full Stack",
     "url": "https://maxence-bessi.com",
-    "author": {
-        "@type": "Person",
-        "name": "Bessi Maxence"
-    },
+    "author": { "@id": "https://maxence-bessi.com/#person" },
+    "publisher": { "@id": "https://maxence-bessi.com/#person" },
     "inLanguage": "fr"
   }
 ]);

@@ -10,9 +10,10 @@ intro: >-
 
   Le projet est en ligne et utilisé : à cette date, une trentaine de joueurs s'en servent,
   Companion compris, et trois régiments y sont inscrits.
-banner: /images/projets/foxpile/home.png
-previewImage: /images/projets/foxpile/home.png
+banner: /images/projets/foxpile/home.webp
+previewImage: /images/projets/foxpile/home.webp
 date: dev
+updatedAt: "2026-12-16"
 status: en-cours
 types: [Website, API, Application, Bot]
 techs: [Java, Spring Boot, Nuxt, C#, Docker]

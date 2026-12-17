@@ -21,6 +21,9 @@ Les champs disponibles sont décrits et typés dans [`content.config.ts`](../con
 ## Ajouter un projet
 
 1. Copier les captures dans `src/public/images/projets/<slug>/`.
+   Images en WebP, 1600 px de large au plus (une capture PNG pèse souvent 5 à 10 fois plus) :
+   `ffmpeg -i capture.png -vf "scale='min(1600,iw)':-2" -map_metadata -1 -c:v libwebp -quality 82 capture.webp`
+   (`-map_metadata -1` retire aussi les données EXIF, dont la position GPS des photos de téléphone).
 2. Créer `content/projets/<slug>.md` :
 
 ```md
@@ -35,6 +38,7 @@ intro: >-
 banner: /images/projets/mon-projet/banniere.png     # optionnel
 previewImage: /images/projets/mon-projet/apercu.png # cartes + accueil
 date: "2026-12-04"                    # ou "dev" si en cours
+updatedAt: "2026-12-10"               # optionnel : dernière vraie mise à jour de la page (sitemap)
 types: [Website, API]
 techs: [TypeScript, Nuxt]             # 5 max sur les cartes
 devFrom: home                         # home | school | company

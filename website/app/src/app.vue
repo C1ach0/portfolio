@@ -11,7 +11,7 @@ defineOgImageComponent("Base", {
   title: "Maxence Bessi - Développeur Full Stack",
   description: "Je suis Maxence Bessi, un développeur passionné. J'adore travailler avec toutes sortes de technologies et développer des applications.",
   theme: "#f43f5e",
-  colorMode: "dark"
+  colorMode: "light"
 });
 
 if (typeof window !== 'undefined') {

@@ -3,7 +3,7 @@
         <header id="hero" class="h-screen flex items-center justify-center relative">
             <div ref="heroContent" class="text-center z-10">
                 <h1 ref="heroTitle" class="text-6xl md:text-8xl font-bold mb-6 opacity-0">
-                    <span class="text-rose-500 dark:text-rose-400">Maxence</span><br>
+                    <span class="text-rose-500 dark:text-rose-400">Maxence</span> <br>
                     <span class="dark:text-white">Bessi</span>
                 </h1>
                 <p ref="heroSubtitle" class="text-xl md:text-2xl text-gray-800 dark:text-gray-300 mb-8 opacity-0">
@@ -78,7 +78,7 @@
                             <div
                                 class="absolute inset-0 bg-gradient-to-br from-rose-600 via-purple-600 to-pink-600 rounded-2xl transform rotate-6 opacity-80 group-hover:rotate-12 transition-all duration-700">
                             </div>
-                            <img src="~/assets/data/images/45deg.jpg" class="absolute h-96 w-full object-cover object-center inset-0 rounded-2xl opacity-60 group-hover:opacity-80 transition-all duration-500"/>
+                            <img alt="Portrait de Maxence Bessi" src="~/assets/data/images/45deg.jpg" class="absolute h-96 w-full object-cover object-center inset-0 rounded-2xl opacity-60 group-hover:opacity-80 transition-all duration-500"/>
                             <!-- <div
                                 class="absolute inset-0 bg-gradient-to-tl from-purple-600 via-rose-600 to-cyan-600 rounded-2xl opacity-60 group-hover:opacity-80 transition-all duration-500">
                             </div> -->
@@ -180,6 +180,23 @@
                 <div class="absolute bottom-[15%] right-1/4 w-64 h-64 bg-rose-500 rounded-full blur-3xl"></div>
             </div>
         </section>
+        <!-- Derniers articles du blog -->
+        <section v-if="latestPosts.length" id="latest-posts" class="py-24 px-6">
+            <div class="container mx-auto max-w-6xl">
+                <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-bold text-rose-500 dark:text-rose-400">Derniers articles</h2>
+                        <p class="mt-3 text-gray-700 dark:text-gray-300">
+                            Ce que j'apprends en construisant mes projets.
+                        </p>
+                    </div>
+                    <UButton to="/blog" variant="soft" trailing-icon="i-lucide-arrow-right">Tous les articles</UButton>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <BlogCard v-for="post in latestPosts" :key="post.path" :post="post" />
+                </div>
+            </div>
+        </section>
         <section id="career" class="min-h-[75vh] py-40 relative overflow-hidden flex items-center justify-center">
             <div ref="careerTimeline" class="container mx-auto px-6 relative z-10 flex flex-col items-center">
                 <div class="mb-12 text-center">
@@ -230,8 +247,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { about } from '~/assets/data/about';
 
 defineMeta({
-    title: "Maxence Bessi - Développeur FullStack",
-    description: "Maxence Bessi, développeur full-stack, passionné, spécialisé dans la création d'applications et l'exploration de technologies variées pour proposer des solutions performantes et innovantes.",
+    title: "Maxence Bessi - Développeur Full Stack",
+    description: "Portfolio de Maxence Bessi, développeur full-stack : applications web, API, bots Discord et projets Rust. Projets, parcours, blog et contact.",
     image: {
         component: "Base",
         props: {
@@ -250,10 +267,10 @@ const heroButton = useTemplateRef("heroButton");
 const heroBackground = useTemplateRef("heroBackground");
 const aboutContent = useTemplateRef("aboutContent");
 const projectsTitle = useTemplateRef("projectsTitle");
-const careerTitle = useTemplateRef("careerTitle");
 const careerTimeline = useTemplateRef("careerTimeline");
 
 const { data: sortedProjects } = await useProjects();
+const { data: latestPosts } = await useBlogPosts(3);
 const projects = sortedProjects;
 
 defineSchema([
@@ -393,21 +410,6 @@ onMounted(async () => {
         "-=0.5"
     )
 
-    // Timeline animation for new design (career section)
-    gsap.fromTo(
-        "#career .skill-item",
-        { opacity: 0, y: 40 },
-        {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            stagger: 0.2,
-            scrollTrigger: {
-                trigger: careerTitle.value,
-                start: "top 80%",
-            }
-        }
-    );
 });
 onUnmounted(() => {
     stopAutoRotate()

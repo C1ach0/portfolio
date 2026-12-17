@@ -22,7 +22,7 @@
                                 class="absolute inset-0 bg-gradient-to-r from-rose-600/10 to-purple-600/10 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
                             </div>
                             <div class="relative group/image overflow-hidden rounded-md">
-                                <img :src="item.path" class="w-full block grayscale group-hover/image:grayscale-0" />
+                                <img :alt="`Café chez ${item.company}`" :src="item.path" class="w-full block grayscale group-hover/image:grayscale-0" />
                                 <div class="absolute bottom-0 left-0 right-0 z-10 p-3 
                                         bg-white/70 backdrop-blur-sm
                                         transition-all duration-300
@@ -54,6 +54,9 @@
 <script setup lang="ts">
 import { coffees } from '~/assets/data/about'
 import type { Coffee } from '~/models/About.models'
+
+// Easter egg : accessible depuis le site, mais pas référencé par les moteurs de recherche
+useSeoMeta({ title: 'Maxence Bessi - Cafés', robots: 'noindex, follow' })
 
 const columnCount = 2;
 

@@ -1,6 +1,7 @@
 ---
 title: "DIR : donner une vie intérieure à un individu numérique"
-description: Présentation de DIR, la bibliothèque Rust que je développe pour créer des individus numériques persistants, avec leur mémoire, leurs émotions et leurs valeurs. Le projet est encore en développement fermé.
+seoTitle: "DIR : une IA avec mémoire, émotions et valeurs, en Rust"
+description: "DIR, ma bibliothèque Rust pour créer des individus numériques avec une mémoire, des émotions et des valeurs : architecture, chiffres et premiers tests."
 date: "2026-12-16"
 tags: [DIR, Rust, IA]
 draft: false

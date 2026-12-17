@@ -10,20 +10,24 @@ type SitemapEntry = { path: string, priority: string, changefreq: string, lastmo
  */
 export default defineEventHandler(async (event) => {
     const [projects, posts] = await Promise.all([
-        queryCollection(event, 'projects').select('path', 'date', 'draft').all(),
+        queryCollection(event, 'projects').select('path', 'date', 'updatedAt', 'draft').all(),
         queryCollection(event, 'blog').select('path', 'date', 'updatedAt', 'draft').all()
     ])
 
+    const isDate = (d?: string) => !!d && /^\d{4}-\d{2}-\d{2}$/.test(d)
+    // L'accueil et /blog affichent les derniers articles : ils changent à chaque publication
+    const lastPost = posts.filter(p => !p.draft).map(p => p.updatedAt || p.date).filter(isDate).sort().pop()
+
     const entries: SitemapEntry[] = [
-        { path: '/', priority: '1.0', changefreq: 'weekly' },
+        { path: '/', priority: '1.0', changefreq: 'weekly', lastmod: lastPost },
         { path: '/projets', priority: '0.9', changefreq: 'weekly' },
         ...projects.filter(p => !p.draft).map(p => ({
             path: p.path,
             priority: '0.8',
             changefreq: 'monthly',
-            lastmod: /^\d{4}-\d{2}-\d{2}$/.test(p.date) ? p.date : undefined
+            lastmod: p.updatedAt || (isDate(p.date) ? p.date : undefined)
         })),
-        { path: '/blog', priority: '0.8', changefreq: 'weekly' },
+        { path: '/blog', priority: '0.8', changefreq: 'weekly', lastmod: lastPost },
         ...posts.filter(p => !p.draft).map(p => ({
             path: p.path,
             priority: '0.7',
@@ -31,8 +35,7 @@ export default defineEventHandler(async (event) => {
             lastmod: p.updatedAt || p.date
         })),
         { path: '/a-propos', priority: '0.7', changefreq: 'monthly' },
-        { path: '/contact', priority: '0.7', changefreq: 'yearly' },
-        { path: '/coffees', priority: '0.3', changefreq: 'yearly' }
+        { path: '/contact', priority: '0.7', changefreq: 'yearly' }
     ]
 
     const urls = entries.map(e => [

@@ -16,7 +16,7 @@ export const about: AboutAll = {
         "html", "css", "sass", "javascript", "typescript", "java-light", "php-light", "cpp", "bash-light", "nodejs-light",
         "vuejs-light", "nuxtjs-light", "tailwindcss-light", "nestjs-light", "discord", "maven-light", "spring-light", "symfony-light",
         "mysql-light", "redis-light", "git", "docker", "nginx", "cloudflare-light",
-        "linux", "vscode", "intellij"
+        "linux-light", "vscode-light", "idea-light"
     ],
     careers: [
         {
@@ -59,7 +59,7 @@ export const coffees: Coffee[] = [
     {
         company: "Marine National",
         subName: "ENSM-BPN",
-        path: "/coffees/ensmbpn.jpg",
+        path: "/images/coffees/ensmbpn.webp",
         end: "2025-06"
     }
 ]

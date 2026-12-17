@@ -40,7 +40,7 @@ schemaOrg:
 ::project-section{gallery="left"}
 ---
 images:
-  - url: /images/projets/portfolio/landingpage.png
+  - url: /images/projets/portfolio/landingpage.webp
     alt: Page d'accueil de ce site (portfolio)
     description: Page d'accueil de ce site
 ---
@@ -57,7 +57,7 @@ images:
   - url: /__og-image__/image/projets/ensmbpn-gipe/og.png
     alt: Exemple d'image de prévisualisation Open Graph générée dynamiquement à partir des données récupérées
     description: Exemple d'image de prévisualisation Open Graph générée dynamiquement à partir des données récupérées
-  - url: /images/projets/portfolio/ssr_image.png
+  - url: /images/projets/portfolio/ssr_image.webp
     alt: Mise en place de l'affichage Open Graph
     description: Mise en place de l'affichage Open Graph dynamiquement
 ---
@@ -75,7 +75,7 @@ Le référencement est également renforcé par l'utilisation de données struct
 ::project-section{gallery="left"}
 ---
 images:
-  - url: /images/projets/portfolio/projects_page.png
+  - url: /images/projets/portfolio/projects_page.webp
     alt: Affichage de la page projets
     description: Présentation de la page projets, où se trouvent tous les projets disponibles, générés automatiquement à partir des fichiers Markdown
 ---
@@ -91,7 +91,7 @@ Une approche avec base de données aurait nécessité une interface d'administra
 ::project-section
 ---
 images:
-  - url: /images/projets/portfolio/cicd_github.png
+  - url: /images/projets/portfolio/cicd_github.webp
     alt: Pipeline CI/CD sur Github
     description: Exemple de résultat suite à une nouvelle mise à jour reçue sur GitHub
 ---

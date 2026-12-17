@@ -63,15 +63,24 @@ const introParagraphs = computed(() =>
     (project.value?.intro ?? "").split("\n").map(p => p.trim()).filter(Boolean)
 );
 
+// Titre : "Foxpile : Logistique de régiment pour Foxhole | Maxence Bessi"
+// Le titre de page n'est repris que s'il apporte autre chose que le nom ("Mon Portfolio" n'ajoute rien à "Portfolio")
+const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const subtitle = current.kicker
+    || (current.headline && !norm(current.headline).includes(norm(current.name)) ? current.headline : null);
+const seoTitle = subtitle ? `${current.name} : ${subtitle} | Maxence Bessi` : `${current.name} | Projet de Maxence Bessi`;
+
 defineMeta({
-    title: `Maxence Bessi - ${current.name}`,
-    description: current.description,
+    title: seoTitle,
+    description: seoDescription(current.ogDescription || current.description),
     image: {
         component: `BlogPost`,
         props: {
-            headline: `Maxence Bessi`,
+            headline: `Projet`,
             title: current.name,
-            description: current.ogDescription || current.description.split('.')[0]
+            description: current.ogDescription || current.description,
+            tags: current.types,
+            cta: `Voir le projet`
         }
     }
 });

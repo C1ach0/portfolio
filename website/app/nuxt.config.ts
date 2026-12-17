@@ -3,9 +3,10 @@ export default defineNuxtConfig({
   app: {
     baseURL: "/",
     head: {
+      htmlAttrs: { lang: "fr" },
       charset: "utf-8",
       viewport: "width=device-width, initial-scale=1",
-      title: "Maxence Bessi - FullStack Developer",
+      title: "Maxence Bessi - Développeur Full Stack",
       link: [
         {
           rel: "icon",
@@ -16,6 +17,12 @@ export default defineNuxtConfig({
           rel: "icon",
           type: "image/png",
           href: "/favicon.png"
+        },
+        {
+          rel: "alternate",
+          type: "application/rss+xml",
+          title: "Blog - Maxence Bessi",
+          href: "/rss.xml"
         }
       ],
       meta: [
@@ -23,6 +30,11 @@ export default defineNuxtConfig({
         { name: "theme-color", content: "#f43f5e" }
       ],
     }
+  },
+  // URL de production : utilisée pour les URL absolues (images Open Graph, ...)
+  site: {
+    url: "https://maxence-bessi.com",
+    name: "Maxence Bessi"
   },
   devtools: { enabled: true },
   devServer: {
@@ -36,6 +48,11 @@ export default defineNuxtConfig({
   modules: ["@nuxt/ui", "@nuxt/content", "nuxt-og-image", "@c1ach0/nppt"],
   ui: {
     colorMode: true,
+  },
+  // Thème clair par défaut (le bouton de la barre de navigation permet toujours de passer en sombre)
+  colorMode: {
+    preference: "light",
+    fallback: "light"
   },
   content: {
     // Base SQLite d'exécution (relative au serveur : .output/server/.data/content),

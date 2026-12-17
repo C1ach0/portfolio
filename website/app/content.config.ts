@@ -43,6 +43,8 @@ export default defineContentConfig({
                 ogDescription: z.string().optional(),
                 /** Date de réalisation (YYYY-MM-DD) ou "dev" si en cours */
                 date: z.string(),
+                /** Date de dernière modification réelle de la page (YYYY-MM-DD), utilisée par le sitemap */
+                updatedAt: z.string().optional(),
                 /** Bot, Plugin, Web, ... */
                 types: z.array(z.string()).default([]),
                 /** Technologies affichées sur les cartes (5 max conseillé) */
@@ -89,6 +91,8 @@ export default defineContentConfig({
             type: 'page',
             source: 'blog/*.md',
             schema: z.object({
+                /** Titre pour Google et les partages, si différent du titre affiché (60 caractères max conseillé) */
+                seoTitle: z.string().optional(),
                 /** Date de publication (YYYY-MM-DD) */
                 date: z.string(),
                 /** Date de dernière mise à jour (YYYY-MM-DD) */

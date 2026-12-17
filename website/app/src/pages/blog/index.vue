@@ -25,7 +25,7 @@
                     </CardAbout>
                     <CardAbout class="blog-stat">
                         <div class="text-2xl font-bold text-rose-500 dark:text-rose-400">
-                            {{ visitors === null ? '-' : formatViews(visitors) }}
+                            {{ mounted && visitors !== null ? formatViews(visitors) : '-' }}
                         </div>
                         <div class="text-sm text-gray-500 dark:text-gray-400">Visiteurs du site</div>
                     </CardAbout>
@@ -70,6 +70,9 @@ import gsap from 'gsap'
 const { data: posts } = await useBlogPosts();
 const { data: views } = useBlogViews();
 const visitors = useSiteVisitors();
+// Rendu identique côté serveur et client, puis le compteur s'affiche une fois la page montée
+const mounted = ref(false);
+onMounted(() => { mounted.value = true; });
 
 defineMeta({
     title: "Maxence Bessi - Blog",
@@ -88,19 +91,22 @@ defineSchema([
     {
         "@context": "https://schema.org",
         "@type": "Blog",
+        "@id": `${SITE_URL}/blog#blog`,
         "name": "Blog - Maxence Bessi",
-        "url": "https://maxence-bessi.com/blog",
+        "description": "Articles techniques et retours d'expérience de Maxence Bessi, développeur full-stack.",
+        "url": `${SITE_URL}/blog`,
         "inLanguage": "fr",
-        "author": {
-            "@type": "Person",
-            "name": "Bessi Maxence"
-        },
+        "author": { "@type": "Person", "@id": PERSON_ID, "name": "Maxence Bessi", "url": SITE_URL },
+        "publisher": { "@type": "Person", "@id": PERSON_ID, "name": "Maxence Bessi", "url": SITE_URL },
         "blogPost": posts.value.map(post => ({
             "@type": "BlogPosting",
+            "@id": `${SITE_URL}${post.path}#article`,
             "headline": post.title,
             "description": post.description,
             "datePublished": post.date,
-            "url": `https://maxence-bessi.com${post.path}`
+            "keywords": post.tags,
+            "url": `${SITE_URL}${post.path}`,
+            "author": { "@id": PERSON_ID }
         }))
     }
 ]);

@@ -6,10 +6,10 @@
                 <div class="grid md:grid-cols-2 gap-12 items-center">
                     <div ref="aboutContent" class="space-y-6" data-intro-id="about-content">
                         <div class="overflow-hidden">
-                            <h2 class="text-4xl md:text-5xl font-bold mb-6 text-rose-500 dark:text-rose-400 transform translate-y-full opacity-0"
+                            <h1 class="text-4xl md:text-5xl font-bold mb-6 text-rose-500 dark:text-rose-400 transform translate-y-full opacity-0"
                                 ref="aboutTitle">
                                 A Propos de Moi
-                            </h2>
+                            </h1>
                         </div>
                         <div class="space-y-3">
                             <p class="text-lg text-gray-800 dark:text-gray-300 leading-relaxed transform translate-y-8 opacity-0"
@@ -63,7 +63,7 @@
                             <div
                                 class="absolute inset-0 bg-gradient-to-br from-rose-600 via-purple-600 to-pink-600 rounded-2xl transform rotate-6 opacity-80 group-hover:rotate-12 transition-all duration-700">
                             </div>
-                            <img src="~/assets/data/images/face.jpg"
+                            <img alt="Portrait de Maxence Bessi" src="~/assets/data/images/face.jpg"
                                 class="absolute h-96 w-full object-cover object-center inset-0 rounded-2xl opacity-60 group-hover:opacity-80 transition-all duration-500" />
                             <!-- <div
                                 class="absolute inset-0 bg-gradient-to-tl from-purple-600 via-rose-600 to-cyan-600 rounded-2xl opacity-60 group-hover:opacity-80 transition-all duration-500">
@@ -221,7 +221,7 @@
         </section>
         <USeparator class="max-w-3xl mx-auto"/>
         <section class="max-w-6xl mx-auto px-3 py-20 flex flex-col-reverse lg:grid grid-cols-2 lg:items-center gap-4">
-            <img src="/coffees/ensmbpn.jpg" alt="café exemple" class="h-92 object-center object-cover w-full rounded-md"/>
+            <img src="/images/coffees/ensmbpn.webp" alt="café exemple" class="h-92 object-center object-cover w-full rounded-md"/>
             <div class="space-y-3">
                 <h2 class="text-2xl font-bold">Derrière chaque projet,<br> une tasse de café</h2>
                 <p class="text-justify">
@@ -246,8 +246,8 @@ import { about } from '~/assets/data/about';
 const { data: projects } = await useProjects();
 
 defineMeta({
-    title: "Maxence Bessi - Développeur FullStack",
-    description: "Maxence Bessi, développeur passionné, spécialisé dans la création d'applications et l'exploration de technologies variées pour proposer des solutions performantes et innovantes.",
+    title: "Maxence Bessi - À propos",
+    description: "Parcours de Maxence Bessi, développeur full-stack : expériences en entreprise, formation et technologies utilisées au quotidien.",
     image: {
         component: "Base",
         props: {
@@ -278,8 +278,6 @@ defineSchema([
 // Template refs
 const aboutContent = useTemplateRef("aboutContent");
 const skillContent = useTemplateRef("skillContent");
-const careerTitle = useTemplateRef("careerTitle");
-const schoolTitle = useTemplateRef("schoolTitle");
 const schoolSection = useTemplateRef("schoolSection");
 
 const careers = ref<ICS[]>([]);
@@ -322,7 +320,7 @@ onMounted(async () => {
 
     // Animate about title
     aboutTl
-        .fromTo("#about h2",
+        .fromTo("#about h1",
             { opacity: 0, y: 50 },
             { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }
         )
@@ -341,36 +339,6 @@ onMounted(async () => {
             { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: "power2.out" },
             "-=0.2"
         );
-
-    // Timeline animation for new design (career section)
-    gsap.fromTo(
-        "#career .skill-item",
-        { opacity: 0, y: 40 },
-        {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            stagger: 0.2,
-            scrollTrigger: {
-                trigger: careerTitle.value,
-                start: "top 80%",
-            }
-        }
-    );
-    gsap.fromTo(
-        "#school .skill-item",
-        { opacity: 0, y: 40 },
-        {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            stagger: 0.2,
-            scrollTrigger: {
-                trigger: schoolTitle.value,
-                start: "top 80%",
-            }
-        }
-    );
 });
 
 </script>

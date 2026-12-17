@@ -44,7 +44,7 @@ images:
   - url: /images/projets/png-generation/html_code.png
     alt: Présentation d'un script html simple
     description: Présentation d'un script html simple utilisé pour générer une image
-  - url: /images/projets/png-generation/toapi_code.png
+  - url: /images/projets/png-generation/toapi_code.webp
     alt: Présentation de l'utilisation de l'API de création d'image
     description: Création d'une image à partir du script html et en faisant un appel vers l'API
 ---

@@ -13,8 +13,8 @@ intro: >-
   ainsi que l'intégration de plusieurs écoles. J'ai alors proposé à ma responsable de séparer le
   back-end du front-end. Cette idée a été bien accueillie, et le contexte s'y prêtait
   particulièrement, ce qui nous a conduits à engager une refonte complète du logiciel.
-banner: /images/projets/ensmbpn-gipe/page_login.png
-previewImage: /images/projets/ensmbpn-gipe/preview.png
+banner: /images/projets/ensmbpn-gipe/page_login.webp
+previewImage: /images/projets/ensmbpn-gipe/preview.webp
 date: "2026-06-30"
 types: [Website]
 techs: [Symfony, VueJS, TailwindCss]
@@ -56,7 +56,7 @@ images:
   - url: /images/projets/ensmbpn-gipe/manage_groups.png
     alt: Gestion des groupes au sein de l'école
     description: Création et gestion des groupes au sein de l'école, permettant une organisation hiérarchique et l'affectation des utilisateurs à leurs groupes respectifs.
-  - url: /images/projets/ensmbpn-gipe/ajout_perm_role.png
+  - url: /images/projets/ensmbpn-gipe/ajout_perm_role.webp
     alt: Gestion des permissions associées aux rôles
     description: Attribution de permissions définies dans l'application aux rôles, permettant un contrôle précis des actions disponibles.
   - url: /images/projets/ensmbpn-gipe/create_roles.png
@@ -86,7 +86,7 @@ images:
   - url: /images/projets/ensmbpn-gipe/create_person.png
     alt: Création d'une personne avec ou sans les informations collectées
     description: Création d'une personne à partir des informations récupérées via le LDAP ou saisies manuellement. Seules les informations essentielles sont demandées afin de permettre aux ressources humaines d'effectuer l'enregistrement plus rapidement.
-  - url: /images/projets/ensmbpn-gipe/person_information.png
+  - url: /images/projets/ensmbpn-gipe/person_information.webp
     alt: Visualisation des informations des personnes enregistrées dans l'application
     description: Consultation des informations des personnes enregistrées dans l'application, incluant les données professionnelles, personnelles ainsi que celles liées à la formation ou à l'affectation au sein de l'école.
 ---
@@ -104,7 +104,7 @@ J'ai ensuite développé les fonctionnalités de modification des profils enregi
 ::project-section{gallery="left"}
 ---
 images:
-  - url: /images/projets/ensmbpn-gipe/jfrog.png
+  - url: /images/projets/ensmbpn-gipe/jfrog.webp
     alt: Outil de gestion de librairies informatiques (NPM, Composer, ...)
     description: Exemple de la vue de l'outil JFrog
 ---
@@ -128,10 +128,10 @@ L'objectif est de garantir qu'aucune donnée ne soit altérée ou perdue lors de
 ::project-section{gallery="left"}
 ---
 images:
-  - url: /images/projets/ensmbpn-gipe/dev_zone.png
+  - url: /images/projets/ensmbpn-gipe/dev_zone.webp
     alt: Zone de développement, incluant la machine de développement
     description: Présentation de la zone de développement, incluant la machine de développement et les outils tels que Jfrog et GitLab
-  - url: /images/projets/ensmbpn-gipe/prod_zone.png
+  - url: /images/projets/ensmbpn-gipe/prod_zone.webp
     alt: Zone sur l'intranet, avec la visualisation de la production et pré-production
     description: Présentation de la zone de production et pré-production dans l'intranet
 ---
